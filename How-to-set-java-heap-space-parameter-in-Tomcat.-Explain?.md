@@ -11,6 +11,22 @@ Check both CATALINA_OPTS and JAVA_OPTS environment variables.  Set the environme
 OLD: JAVA_OPTS="-Xms64m -Xmx128m -Dsun.rmi.dgc.client.gcInterval=3600000 -Dsun.rmi.dgc.server.gcInterval=3600000"
 NEW: JAVA_OPTS="-Xms128m -Xmx256m -Dsun.rmi.dgc.client.gcInterval=3600000 -Dsun.rmi.dgc.server.gcInterval=3600000"
 
+command Represents:
+-Xmx2048m -> this param to set the max memory that the JVM can allocate
+-Xms1024m -> the init memory that JVM will allocate on the startup
+-XX:MaxPermSize=512M -> this for the max Permanent Generation memory
+
+-Xmx
+Specifies the maximum size, in bytes, of the memory allocation pool. This value must a multiple of 1024 greater than 2MB. Append the letter k or K to indicate kilobytes, or m or M to indicate megabytes. The default value is 64MB. The upper limit for this value will be approximately 4000m on Solaris 7 and Solaris 8 SPARC platforms and 2000m on Solaris 2.6 and x86 platforms, minus overhead amounts. So, in simple words, you are saying Java to use Maximum of 1024 MB from available memory.
+
+NOTE: there is NO SPACE between -Xmx and 1024m
+
+-Xmn
+It’s a size of the heap for the young generation.
+
+-XX:PermSize
+It’s used to set size for Permanent Generation. It is where class files are kept.
+
 Make sure to use a maximum value that is less than your physical RAM’s size, otherwise, it will be paged to the hard disk, which could cause more performance issues.
 
 To check if the new settings are in effect, go to the URL of your Tomcat server and then click Status:
