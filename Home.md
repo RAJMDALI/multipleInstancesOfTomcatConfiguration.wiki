@@ -1,4 +1,7 @@
 Welcome to the multipleInstancesOfTomcatConfiguration wiki!
+reference: 
+1. http://www.ansoncheunghk.info/article/5-steps-install-multiple-apache-tomcat-instance-windows
+2. https://www.linuxjournal.com/article/8561
 
 By default, Apache Tomcat configured serval ports to run the service. For example,
 1. Connector Port, 
